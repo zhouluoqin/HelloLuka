@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fb">
+  <meta name="description" content="用可旋转的三维结构手稿拆解 YQ-669 吸尘器，查看气路、价值分析和伸缩管与防误触扳机的重构方案。">
+  <meta property="og:title" content="YQ-669 吸尘器结构手稿">
+  <meta property="og:description" content="YQ-669 吸尘器的三维拆解、核心原理与重构设计。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://helloluka.cn/xichenqi/">
+  <link rel="canonical" href="https://helloluka.cn/xichenqi/">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>YQ-669 吸尘器结构手稿 | HelloLuka</title>
+</head>
+<body id="top">
+  <a class="skip" href="#explore">跳到结构画布</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../#work">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M12 3.6 20.2 8.1 12 12.6 3.8 8.1 12 3.6ZM3.8 12 12 16.6 20.2 12M3.8 16 12 20.5 20.2 16" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span>返回作品集</span>
+      </a>
+      <nav class="top-nav" aria-label="站点导航">
+        <a href="#explore">拆解</a>
+        <a href="#principle">原理</a>
+        <a href="#value">价值</a>
+        <a href="#redesign">重构</a>
+      </nav>
+      <span class="header-model mono">YQ-669</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow"><span></span> YQ-669 无线吸尘器</p>
+        <h1 id="page-title">吸尘器<span>结构手稿</span></h1>
+        <p class="intro-copy">从一台无线吸尘器的拆解出发，沿着气路读懂整机，再重做延长管与操控。</p>
+      </div>
+      <dl class="specs">
+        <div><dt>整机尺寸</dt><dd class="mono">1100 × 210 <span>mm</span></dd></div>
+        <div><dt>可移动零件</dt><dd class="mono"><span id="part-count">47</span> <span>件</span></dd></div>
+      </dl>
+    </section>
+
+    <section id="explore" class="workspace" aria-labelledby="workspace-title">
+      <div class="board">
+        <header class="board-header">
+          <div class="board-name">
+            <svg class="board-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M9 12h6m-3-3v6" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h2 id="workspace-title">结构画布</h2>
+          </div>
+          <div class="board-actions">
+            <div class="mode-switch" role="group" aria-label="视图模式">
+              <button id="mode-exploded" type="button" aria-pressed="false">爆炸图</button>
+              <button id="mode-flat" type="button" aria-pressed="false">平铺</button>
+              <button id="mode-assembled" type="button" aria-pressed="true">一键装回</button>
+            </div>
+            <button id="labels-toggle" class="quiet-button label-control" type="button" aria-pressed="true" title="显示或隐藏结构标注">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h10M4 10h7M4 15h5m6-1 2.5 2.5L22 12m-5 5v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>标注</span>
+            </button>
+            <button id="reset" class="quiet-button" type="button" title="复位零件和画布">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 10a7.5 7.5 0 1 1 1.8 7M5 5v5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>复位</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="upgrade-flow" aria-labelledby="upgrade-flow-title">
+          <div class="upgrade-head">
+            <h3 id="upgrade-flow-title">解体升级</h3>
+            <button type="button" id="upgrade-run" disabled>一键解体升级</button>
+            <button type="button" id="upgrade-original" disabled>切回原机</button>
+          </div>
+          <div class="upgrade-step-row" role="group" aria-label="分步对照">
+            <button type="button" data-upgrade-step="explode" disabled>解体</button>
+            <button type="button" data-upgrade-step="replace" disabled>升级</button>
+            <button type="button" data-upgrade-step="merge" disabled>合并</button>
+            <p id="upgrade-state" role="status">原机已装配。点「解体」查看内部。</p>
+          </div>
+          <div id="upgrade-parts" class="upgrade-parts" hidden>
+            <span>橙色 · 改装件</span>
+            <button type="button" data-upgrade-part="wand-upper">伸缩外管</button>
+            <button type="button" data-upgrade-part="wand-lower">伸缩内管</button>
+            <button type="button" data-upgrade-part="button">扳机</button>
+            <button type="button" data-upgrade-part="button-ring">电源滑键</button>
+          </div>
+        </div>
+        <div class="paper" id="paper">
+          <div class="paper-note"><span></span><span id="drawing-caption">原机装配视图</span></div>
+          <div id="scene-host" class="scene-host"></div>
+          <div class="scene-message" id="scene-message" role="status">正在载入三维零件…</div>
+          <p class="paper-key" id="paper-key" hidden><span aria-hidden="true"></span>装配方向</p>
+          <div class="zoom-control" role="group" aria-label="画布缩放">
+            <button id="zoom-out" type="button" title="缩小" aria-label="缩小">
+              <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+            <output id="zoom-value" class="mono">100%</output>
+            <button id="zoom-in" type="button" title="放大" aria-label="放大">
+              <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <noscript><p class="no-script">开启 JavaScript 后即可拖动零件并查看说明。</p></noscript>
+        </div>
+        <div class="board-footer">
+          <span class="board-instructions">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3m-6 12 3 3 3-3M6 9l-3 3 3 3m12-6 3 3-3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="board-tip">拖动旋转，点选外露零件</span>
+          </span>
+          <span class="board-pan">拖动空白处旋转 · 右键平移</span>
+          <a class="mobile-details" href="#inspector-title">查看零件说明</a>
+        </div>
+      </div>
+
+      <aside class="inspector" aria-labelledby="inspector-title">
+        <header class="inspector-header">
+          <h2 id="inspector-title">零件说明</h2>
+          <span id="inspector-count" class="mono">06 / 47</span>
+        </header>
+        <div class="inspector-content">
+          <div class="part-vignette" id="part-preview">
+            <div id="part-host" class="scene-host"></div>
+            <p id="part-message" class="scene-message" role="status">正在载入零件…</p>
+            <button type="button" class="preview-reset" id="reset-part" title="复位零件视角" disabled>复位视角</button>
+          </div>
+          <div id="inspector-content" aria-live="polite"></div>
+        </div>
+        <footer class="inspector-nav">
+          <button id="previous-part" type="button">上一件</button>
+          <button id="next-part" type="button">下一件</button>
+        </footer>
+      </aside>
+    </section>
+
+    <section id="disassembly" class="chapter" aria-labelledby="disassembly-title">
+      <header class="chapter-head">
+        <p class="chapter-label">产品之「解」</p>
+        <h2 id="disassembly-title">拆解记录</h2>
+        <p>从吸入口到主机，把实物拆开的摆放记录和按装配关系绘制的爆炸图对照起来看。</p>
+      </header>
+      <div class="evidence-grid">
+        <figure class="note-figure">
+          <a href="./assets/teardown-photo.jpg" target="_blank" rel="noopener"><img src="./assets/teardown-photo.jpg" alt="拆解实拍，外壳、电机、电池、控制板、滤芯、尘杯、两段延长管、地刷、滚轮和紧固件分组摆放" width="1680" height="760" loading="lazy"></a>
+          <figcaption><strong>实物拆解俯拍</strong><span>主机外壳、风道、电驱和附件分组排放。右侧小件为两组紧固件。</span></figcaption>
+        </figure>
+        <figure class="note-figure">
+          <a href="./assets/exploded-drawing.png" target="_blank" rel="noopener"><img src="./assets/exploded-drawing.png" alt="根据复原模型绘制的整机爆炸图，按主机至地刷的装配轴线排列" loading="lazy"></a>
+          <figcaption><strong>整机爆炸图</strong><span>壳体对合，尘杯与滤芯沿主轴定位。两段延长管依次插接到地刷转轴。</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="principle" class="chapter" aria-labelledby="principle-title">
+      <header class="chapter-head">
+        <p class="chapter-label">运行原理</p>
+        <h2 id="principle-title">空气怎样带走灰尘？</h2>
+        <p>双击原机顶部启动键后，电池经控制板给电机供电。电机驱动叶轮不断排出空气，使吸入口形成相对低压，周围空气便裹挟灰尘流入。</p>
+      </header>
+      <ol class="flow-notes" aria-label="吸尘器的气流路径">
+        <li><h3>吸入</h3><p>地刷汇集地面附近的气流，颗粒经地刷转接头和两段管进入尘杯。停机后，止回片有助于减少灰尘倒落。</p><button type="button" data-locate="head-base">在爆炸图中找地刷</button></li>
+        <li><h3>集尘与过滤</h3><p>较大的碎屑留在尘杯，含尘空气通过褶皱滤芯，滤材拦截较细的颗粒。密封圈引导气流经过滤芯。</p><button type="button" data-locate="filter">在爆炸图中找滤芯</button></li>
+        <li><h3>排气</h3><p>过滤后的空气经过叶轮所在的风机总成，再由主机侧面的通风槽排出，形成持续气路。</p><button type="button" data-locate="fan">在爆炸图中找叶轮</button></li>
+      </ol>
+      <aside class="margin-note core-note">
+        <h3>核心是叶轮维持压差和气流</h3>
+        <p>压差推动空气流动，实际通过地刷的气流才能把颗粒带入管内。即使电机在转，接口漏气会分走吸入口的气流，滤芯堵塞也会增加阻力。尘杯与滤芯负责留住灰尘，整机能否吸起来先取决于这条气路。</p>
+      </aside>
+    </section>
+
+    <section id="value" class="chapter" aria-labelledby="value-title">
+      <header class="chapter-head">
+        <p class="chapter-label">价值分析</p>
+        <h2 id="value-title">哪些地方决定产品价值？</h2>
+        <p>这款机型最值得投入的是风机、密封配合和滤芯维护，其次是握持操作和管长调节。以下判断基于拆解观察，成本、续航和清洁性能还有待实测。</p>
+      </header>
+      <dl class="value-notes">
+        <div><dt>核心技术</dt><dd>电机与叶轮共同影响有效吸力。电池供电能力和控制策略也会影响持续工作时间。</dd></div>
+        <div><dt>材料与工艺</dt><dd>透明尘杯方便判断何时清理。壳体合缝、插接配合和密封圈状态影响漏气、松动和使用寿命。</dd></div>
+        <div><dt>使用与维护</dt><dd>两段管拆装改变长度，遇到高低位切换时步骤较多。顶置启动键缺少独立断电控制，拿取时存在误触风险。滤芯和尘杯的可拆性方便清理。</dd></div>
+        <div><dt>品牌与售后</dt><dd>可更换滤芯、电池供应和售后覆盖影响长期使用成本。本次资料没有成交价和售后数据，品牌溢价无法量化。</dd></div>
+      </dl>
+    </section>
+
+    <section id="redesign" class="chapter" aria-labelledby="redesign-title">
+      <header class="chapter-head">
+        <p class="chapter-label">产品之「构」</p>
+        <h2 id="redesign-title">伸缩管 × 扳机手柄</h2>
+        <p>选择迭代升级。把拆装两段管的动作变成滑动调节，把启动移到握把内侧，再用独立开关控制是否允许启动。</p>
+      </header>
+      <div class="concept-board">
+        <div class="concept-head">
+          <h3>重构方案 · 三维设计图</h3>
+          <div class="mode-switch" role="group" aria-label="查看重构部位">
+            <button type="button" data-concept-view="full" aria-pressed="true" disabled>整机</button>
+            <button type="button" data-concept-view="tube" aria-pressed="false" disabled>伸缩接头</button>
+            <button type="button" data-concept-view="grip" aria-pressed="false" disabled>手柄</button>
+          </div>
+        </div>
+        <div class="concept-layout">
+          <div class="concept-viewport">
+            <div id="concept-host" class="scene-host"></div>
+            <p id="concept-message" class="scene-message" role="status">正在载入设计模型…</p>
+            <p class="concept-hint">拖动旋转 · 滚轮或双指缩放</p>
+          </div>
+          <div class="concept-controls">
+            <label for="tube-travel">管长调节 <output id="tube-output" for="tube-travel">+180 mm</output></label>
+            <input id="tube-travel" type="range" min="0" max="180" step="60" value="180" disabled>
+            <p class="range-key"><span>最短</span><span>最长</span></p>
+            <p class="concept-help">四档概念行程。内管和地刷随档位滑动。</p>
+            <div class="control-pair">
+              <button type="button" id="power-switch" role="switch" aria-checked="false" disabled>电源关</button>
+              <button type="button" id="trigger-switch" disabled>按住扳机</button>
+            </div>
+            <p id="motor-status" class="motor-status" role="status">电源关闭 · 扳机禁用</p>
+            <p class="concept-help">先拨开电源，再按住扳机启动。松手即停。</p>
+          </div>
+        </div>
+      </div>
+      <figure class="concept-sheet">
+        <a href="./assets/redesign-sheet.png" target="_blank" rel="noopener">
+          <img src="./assets/redesign-sheet.png" width="1500" height="640" loading="lazy" alt="重构方案效果图，上方为整机，下方为伸缩锁止接头和双开关手柄的三维近景">
+        </a>
+        <figcaption>重构效果图 · 整机轮廓、伸缩接头、拨键与扳机。</figcaption>
+      </figure>
+      <div class="redesign-notes">
+        <article><h3>伸缩管</h3><p>外管套住内管。外侧拨片带动卡销退出定位槽，松开后锁入对应档位。导向槽限制旋转，止挡保留搭接，内侧密封圈减少滑动处漏气。</p></article>
+        <article><h3>扳机手柄</h3><p>将启动扳机设置在握把内侧食指附近。转轴和弹簧负责回位，控制板根据按压状态控制电机，松手即停。</p></article>
+        <article><h3>独立电源开关</h3><p>顶面改为带护边的两档滑块。关闭时切断驱动使能。打开时先检测扳机是否松开，避免拨到开启位置的一刻立即启动。</p></article>
+      </div>
+      <p class="design-caveat">概念建模以原机 Rhino 复原件为基础。伸缩行程是设计值，滑动密封、卡销强度、长期持握和防误触效果待打样验证。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span class="footer-model mono">YQ-669</span>
+      <p>依据实物拆解、产品规格卡和 Rhino 复原模型绘制。散装刷头和一颗仅有照片记录的螺钉保留在拆解视图。</p>
+      <a href="#top">回到顶部</a>
+    </div>
+  </footer>
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js" } }
+  </script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

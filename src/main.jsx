@@ -85,7 +85,13 @@ function App() {
       <div className="frame hero-frame">
         <div className="topbar">
           <a className="wordmark" href="#top">HelloLuka<span>.</span></a>
-          <nav aria-label="主导航"><a href="#about">关于</a><a href="#work">作品</a><a href="./qianjiao/">千角灯</a><a href="#skills">能力</a></nav>
+          <nav aria-label="主导航">
+            <a href="#about">关于</a>
+            <a href="#work">作品</a>
+            <a href="./qianjiao/">千角灯</a>
+            <a href="./xichenqi/">吸尘器</a>
+            <a href="#skills">能力</a>
+          </nav>
           <a className="button outline" href="#contact">联系我 <span aria-hidden="true">↗</span></a>
         </div>
         <div className="hero-content">
