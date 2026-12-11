@@ -319,6 +319,10 @@ main > .reading-row.reading-more {
     inset-block-start: var(--note-offset);
     margin-block-start: 0;
   }
+  .colophon-copy .margin-column[data-aligned] .rail-reference-label {
+    position: relative;
+    inset-block-start: calc(var(--note-line-offset) - var(--reference-center));
+  }
   .colophon-copy .margin-column[data-aligned] .rail-reference::after { margin-block-start: var(--note-line-offset); }
   .colophon-copy .margin-column[data-aligned] .rail-reference::before {
     content: '';
