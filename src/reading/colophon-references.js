@@ -3,7 +3,7 @@ const groups = Array.from(document.querySelectorAll('.colophon-copy .margin-colu
   aside,
   notes: Array.from(aside.querySelectorAll('.rail-reference'), (note) => ({
     note,
-    phrase: document.querySelector(`[data-colophon-reference="${note.querySelector('a').id}"]`),
+    marker: document.querySelector(`.cited-text a[href="#${note.querySelector('a').id}"]`),
   })),
 }))
 
@@ -14,8 +14,8 @@ function alignReferences() {
 
     const top = aside.getBoundingClientRect().top
     let height = 0
-    for (const { note, phrase } of notes) {
-      const offset = phrase.getBoundingClientRect().top - top
+    for (const { note, marker } of notes) {
+      const offset = marker.getBoundingClientRect().top - top
       note.style.setProperty('--note-offset', `${offset}px`)
       height = Math.max(height, offset + note.getBoundingClientRect().height)
     }

@@ -1,3 +1,5 @@
+@import './font-subsets.css';
+
 :root {
   color-scheme: light;
   --unit: 0.5rem;
@@ -12,7 +14,7 @@
   --edge: clamp(1.75rem, 4.25vw, 5rem);
   --gutter: clamp(1.75rem, 3.35vw, 4rem);
   --measure: 47rem;
-  font-family: 'LXGW WenKai', 'Kaiti SC', KaiTi, serif;
+  font-family: 'HelloLuka Kai', 'LXGW WenKai', 'Kaiti SC', KaiTi, serif;
   font-synthesis: none;
   background: var(--paper);
   color: var(--ink);
@@ -206,6 +208,7 @@ a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); ou
 .colophon-section { margin-block-start: clamp(2.75rem, 5.5vw, 5rem); }
 .colophon-section .reading-row + .reading-row { margin-block-start: calc(var(--unit) * 2); }
 .page--copyright .main-column :is(h2, strong) { font-weight: 700; font-synthesis: weight; }
+.cited-text { white-space: nowrap; }
 .colophon-copy .rail-reference + .rail-reference { margin-block-start: var(--unit); }
 
 main > .reading-row.reading-more {
@@ -231,8 +234,18 @@ main > .reading-row.reading-more {
   font-size: 0.875rem;
 }
 .reading-more .margin-column::after { content: none; }
-.reading-more .reading-more-index { display: flex; align-items: center; gap: var(--unit); max-width: none; }
+.reading-more .reading-more-index { position: relative; display: flex; align-items: center; gap: var(--unit); max-width: none; }
 .reading-more-index::after { content: ''; flex: 1; height: 1px; background: #fff; }
+.reading-more-index::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset-inline-start: 100%;
+  inset-block-start: calc(50% - 0.5px);
+  width: calc(var(--gutter) - var(--unit) * 2);
+  height: 1px;
+  background: #fff;
+}
 
 .reading-list li {
   display: grid;
@@ -380,7 +393,7 @@ main > .reading-row.reading-more {
     background: #000;
     color: #fff;
   }
-  .reading-more-index::after { content: none; }
+  .reading-more-index::before, .reading-more-index::after { content: none; }
   :is(.home-reference, .colophon-copy) .margin-column { padding-inline-end: 1rem; }
   .colophon-copy .margin-column { margin-block-start: var(--unit); }
   .home-contact .margin-column { margin-block-start: calc(var(--unit) * 2); }

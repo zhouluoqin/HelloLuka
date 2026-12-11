@@ -136,7 +136,7 @@ function copyright() {
     { label: '点击查看网站碳足迹报告', href: carbonReport },
   ]
   const noteId = (number) => `colophon-note-${number}`
-  const cite = (number, phrase) => `<span data-colophon-reference="${noteId(number)}">${escape(phrase)}</span>`
+  const cite = (number, phrase) => `<span class="cited-text">${escape(phrase)}${referenceMarker(noteId(number), number, phrase)}</span>`
   const copy = (text, ...numbers) => row(`<p>${text}</p>`, {
     className: 'colophon-copy',
     aside: numbers.map((number) => {
