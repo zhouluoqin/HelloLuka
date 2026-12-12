@@ -1,6 +1,7 @@
 import { RESEARCH, STEPS, PART_GROUPS, PART_ORDER, PART_DESCRIPTIONS, CONCEPTS, stageFor } from './content.js?v=3';
 import { partSvg } from './geometry.js';
 import { ObjectViewer } from './viewer.js?v=4';
+import '../../image-viewer.js';
 
 const $=selector=>document.querySelector(selector);
 const $$=selector=>[...document.querySelectorAll(selector)];
@@ -28,12 +29,7 @@ tabs('[data-sheet]',button=>{const n=button.dataset.sheet;$('#sheet-image').src=
 function updateConcept(key){const c=CONCEPTS[key];$('#concept-drawing').innerHTML=c.svg;$('#concept-title').textContent=c.title;$('#concept-description').textContent=c.description;$('#concept-boundary').textContent=c.boundary;$('#concept-panel').setAttribute('aria-labelledby','concept-tab-'+key);}
 tabs('[data-concept]',button=>updateConcept(button.dataset.concept));updateConcept('window');
 
-// Real process photographs are presented in a native, keyboard-accessible lightbox.
-const imageDialog=$('#image-dialog');
-$$('[data-image]').forEach(button=>button.addEventListener('click',()=>{const caption=button.dataset.caption;$('#lightbox-image').src=button.dataset.image;$('#lightbox-image').alt=caption;$('#lightbox-caption').textContent=caption;imageDialog.showModal();}));
-$('#image-dialog-close').addEventListener('click',()=>imageDialog.close());
 function closeOnBackdrop(dialog){dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});}
-closeOnBackdrop(imageDialog);
 
 const story=$('.lantern-story');
 story.classList.add('story-enabled');

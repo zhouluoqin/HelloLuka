@@ -2,6 +2,7 @@ import { modules, parts } from './parts.js';
 import { replacements } from './upgrade-geometry.js';
 import { createViewer } from './viewer3d.js';
 import { createPartPreview, createConcept } from './studies3d.js';
+import '../image-viewer.js';
 
 const $ = id => document.getElementById(id);
 const partById = new Map(parts.map(part => [part.id,part]));

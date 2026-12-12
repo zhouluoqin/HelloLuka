@@ -205,9 +205,29 @@ a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); ou
 .main-column h3 { font-size: 1.15rem; line-height: 1.4; }
 .main-column :is(h2, h3) + p, .main-column p + p { margin-block-start: calc(var(--unit) * 2); }
 
-.colophon-section { margin-block-start: clamp(2.75rem, 5.5vw, 5rem); }
-.colophon-section .reading-row + .reading-row { margin-block-start: calc(var(--unit) * 2); }
-.page--copyright .main-column :is(h2, strong) { font-weight: 700; font-synthesis: weight; }
+.article .main-column { min-width: 0; overflow-wrap: anywhere; }
+.article-block .main-column { font-size: var(--text-size); }
+.article[data-font="serif"] .article-block .main-column { font-family: "Songti SC", SimSun, serif; }
+.article[data-font="sans"] .article-block .main-column { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
+.article-block + .article-block { margin-block-start: 1rem; }
+.article-block + .article-heading { margin-block-start: clamp(2.75rem, 5.5vw, 5rem); }
+.article .main-column :is(h2, h3, strong, th) { font-weight: 700; font-synthesis: weight; }
+.article-block .project-plate { margin-top: 0; }
+.article-block ul { list-style: disc; padding-left: 1.5em; }
+.article-block ol { margin: 0; padding-left: 1.5em; }
+.article-block blockquote {
+  margin: 0;
+  padding: 1.15em 1.35em;
+  background: rgb(105 112 123 / 9%);
+  border-radius: 0.55rem;
+}
+.article-block blockquote > * + :is(h2, h3) { margin-block-start: 1.5em; }
+.article-block blockquote > :is(ul, ol, blockquote) { margin-block: 0.75em; }
+.article-block pre, .article-block table { display: block; max-width: 100%; overflow: auto; }
+.article-block pre { margin: 0; padding: 1rem; font-size: 0.9em; background: #f5f6f8; }
+.article-block table { border-collapse: collapse; }
+.article-block :is(td, th) { padding: 0.35em 0.65em; border: 1px solid var(--rule); }
+.article-block .rail-reference-number { opacity: 0.8; }
 .cited-text { white-space: nowrap; }
 .colophon-copy .rail-reference + .rail-reference { margin-block-start: var(--unit); }
 
@@ -341,6 +361,39 @@ main > .reading-row.reading-more {
 
 @media (min-width: 60rem) and (min-aspect-ratio: 8/5) {
   .reading-shell { --header-height: clamp(13rem, 33vh, 20rem); }
+  .page--home {
+    position: relative;
+    --header-height: clamp(9rem, 23vh, 20rem);
+    font-size: clamp(1rem, 2.1vh, 1.125rem);
+    line-height: 1.55;
+    padding-bottom: 2.5vh;
+  }
+  .page--home .masthead { padding-top: clamp(1rem, 2.7vh, 2.125rem); }
+  .page--home .masthead h1 { font-size: clamp(1.875rem, 5vh, 3.25rem); }
+  .page--home .home-section { margin-top: clamp(1rem, 11vh - 4rem, 6rem); }
+  .home-section .home-section-heading + .home-section-list { margin-top: clamp(0.5rem, 3vh - 0.875rem, 1.5rem); }
+  .page--home .reading-list li { padding-block: clamp(0.1875rem, 2vh - 0.625rem, 0.75rem); }
+  .page--home .reading-list a { max-width: 100%; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+  .page--home .home-introduction p + p, .home-introduction + .home-contact { margin-top: clamp(0.5rem, 1.3vh, 1rem); }
+  .page--home .site-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: var(--split);
+    display: block;
+    padding: 0 0 clamp(1.25rem, 3vh, 2.5rem);
+  }
+  .page--home main { padding-bottom: max(0px, 4rem - 2.5vh); }
+  .page--home main:has(#recent-notes li) { padding-bottom: 0; }
+}
+
+@media (min-width: 60rem) and (min-aspect-ratio: 8/5) and (max-height: 42rem) {
+  .page--home { --header-height: 21vh; font-size: 0.9375rem; line-height: 1.42; }
+  .page--home .masthead { padding-top: 0.75rem; }
+  .page--home .masthead h1 { font-size: 4.9vh; }
+  .page--home .home-section { margin-top: 1.6vh; }
+  .home-section .home-section-heading + .home-section-list { margin-top: 0.25rem; }
+  .page--home .reading-list li { padding-block: 0.125rem; }
 }
 
 @media (max-width: 43rem) {
@@ -412,6 +465,10 @@ main > .reading-row.reading-more {
   .rail-footer { padding-inline: var(--gutter); color: var(--muted); }
   .reading-row + .reading-row { margin-block-start: calc(var(--unit) * 4.5); }
   .reading-row + .section-row, .reading-row + .related-row { margin-block-start: calc(var(--unit) * 5); }
+  .article-block + .article-block { margin-top: 1rem; }
+  .article-block .main-column { font-size: clamp(1rem, var(--text-size) - 0.0625rem, 1.1875rem); }
+  .article-block blockquote { padding: 1em; }
+  .article-block + .article-heading { margin-top: 2.75rem; }
 }
 
 @media (max-width: 29rem) {
