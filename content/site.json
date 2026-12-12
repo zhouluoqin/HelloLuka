@@ -1,7 +1,7 @@
 {
   "home": {
-    "note": null,
-    "project": null
+    "project": null,
+    "note": null
   },
   "entries": [
     {
@@ -138,7 +138,7 @@
     {
       "id": "lantern",
       "kind": "project",
-      "title": "千角灯 V13",
+      "title": "千角宫灯拼装模型",
       "category": "结构设计",
       "date": "",
       "updated": "",
@@ -164,7 +164,7 @@
     {
       "id": "vacuum",
       "kind": "project",
-      "title": "YQ-669 吸尘器结构手稿",
+      "title": "吸尘器结构拆解",
       "category": "工业设计",
       "date": "",
       "updated": "",
