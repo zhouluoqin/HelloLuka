@@ -5,6 +5,7 @@ import { readingFonts } from './src/reading/font-subsets.mjs'
 import { makePages, renderReadingPage } from './src/reading/pages.mjs'
 import { escape, validSlug } from './src/reading/article.mjs'
 import { mediaNames } from './src/reading/media.mjs'
+import { hasPage } from './src/reading/links.mjs'
 
 const site = JSON.parse(readFileSync(process.env.PEN_BUILD_CONTENT || 'content/site.json', 'utf8'))
 const readingPages = makePages(site)
@@ -14,6 +15,7 @@ const articles = new Map()
 const media = mediaNames(site)
 for (const entry of site.entries) {
   if (!validSlug(entry.id) || !/^#[0-9a-f]{6}$/i.test(entry.color)) throw Error('无效文章配置')
+  if (!hasPage(entry)) continue
   const html = template
     .replace('reading-page:copyright', 'reading-page:' + entry.id)
     .replace('#484b51', entry.color)
@@ -28,7 +30,7 @@ const fallbackFontStylesheet = '<link rel="stylesheet" href="/fonts/wenkai/font.
 export default defineConfig({
   base: './',
   appType: 'mpa',
-  server: { fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/.pen-local/**', '**/pen/**', '**/HelloLuka-before-Pen-*.zip'] } },
+  server: { fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/.pen-local/**', '**/pen/**', '**/Pen.cmd'] } },
   plugins: [
     {
       name: 'reading-pages',

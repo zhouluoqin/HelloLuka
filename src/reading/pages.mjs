@@ -1,4 +1,5 @@
 import { profile } from '../content.js'
+import { entryHref, hasPage, isDirect } from './links.mjs'
 import { articleBody, escape, railInk, railReference, referenceMarker, isImage } from './article.mjs'
 
 const homeGreeting = '这里是'
@@ -23,7 +24,7 @@ function row(content, { aside = '', id = '', className = '', blankLines = 0 } = 
 
 function readingList(entries) {
   const items = entries.map((entry) => {
-    const href = entry.href ?? (entry.file && './' + entry.file)
+    const href = entryHref(entry)
     const title = href ? link(href, entry.title) : `<span>${escape(entry.title)}</span>`
     const caption = entry.date
       ? `${entry.id === 'context-engineering' ? '原文 ' : ''}<time datetime="${escape(entry.date)}">${escape(entry.date)}</time>`
@@ -57,8 +58,8 @@ function home(site) {
     homeSection('recent-notes', '近期随笔', featured(site, 'note'), 3, './notes.html', '查看全部随笔')
 }
 
-function readingMore(currentFile, noteIndex) {
-  const entries = noteIndex.filter(({ file }) => file !== currentFile).slice(0, 3)
+function readingMore(currentId, noteIndex) {
+  const entries = noteIndex.filter(({ id }) => id !== currentId).slice(0, 3)
   return row(`<section class="reading-more-content" aria-labelledby="reading-more-title">
     <h2 id="reading-more-title">阅读更多</h2>
     ${readingList(entries)}
@@ -72,7 +73,6 @@ function readingMore(currentFile, noteIndex) {
 function sorted(site, kind) {
   return site.entries.filter(entry => entry.kind === kind)
     .sort((a, b) => b.date.localeCompare(a.date))
-    .map(entry => ({ ...entry, file: entry.id + '.html' }))
 }
 
 function featured(site, kind) {
@@ -83,12 +83,14 @@ function featured(site, kind) {
 
 function work(site) {
   const items = sorted(site, 'project').map(entry => {
+    const href = entryHref(entry)
+    const anchor = isDirect(entry) ? ' data-direct' : ''
     const cover = entry.cover && isImage(entry.cover)
-      ? `<figure class="project-cover ${entry.id === 'lantern' ? 'lantern-image' : ''}"><a href="./${entry.file}"><img src="${escape(entry.cover)}" alt="${escape(entry.title)}" loading="lazy"></a></figure>`
+      ? `<figure class="project-cover ${entry.id === 'lantern' ? 'lantern-image' : ''}"><a${anchor}${href ? ' href="' + escape(href) + '"' : ''}><img src="${escape(entry.cover)}" alt="${escape(entry.title)}" loading="lazy"></a></figure>`
       : ''
     return `<article class="project-entry">
       ${paragraph(entry.category, 'metadata')}
-      <h2>${link('./' + entry.file, entry.title)}</h2>
+      <h2>${href ? link(href, entry.title) : escape(entry.title)}</h2>
       ${paragraph(entry.description)}
       ${cover}
     </article>`
@@ -110,11 +112,13 @@ export function makePages(site, strict = true) {
     notes: { file: 'notes.html', title: '个人随笔', render: () => row(readingList(notes)), active: 'notes', rail: 'notes', blankRail: true },
   }
   for (const entry of site.entries) {
+    if (strict && !entryHref(entry)) throw new Error('请检查「' + entry.title + '」的跳转地址')
+    if (!hasPage(entry)) continue
     const active = entry.kind === 'note' ? 'notes' : 'work'
     const file = entry.id + '.html'
     pages[entry.id] = {
       ...entry, file, active, rail: entry.id === 'copyright' ? 'colophon' : active,
-      render: () => articleBody(entry, row, strict) + (active === 'notes' ? readingMore(file, notes) :
+      render: () => articleBody(entry, row, strict) + (active === 'notes' ? readingMore(entry.id, notes) :
         row('<p>' + link('./portfolio.html', '返回作品') + '</p>', { className: 'related-row' })),
     }
   }
@@ -161,7 +165,7 @@ export function renderReadingPage(key, site, strict = true) {
       ${page.render()}
     </main>
     ${key === 'home' ? `<footer class="reading-grid site-footer">
-      <div class="rail-footer">${link('./copyright.html', pages.copyright.title)}</div>
+      <div class="rail-footer">${link(entryHref(pages.copyright), pages.copyright.title)}</div>
     </footer>` : ''}
   </div>`
 }

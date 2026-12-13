@@ -1,6 +1,6 @@
 export function setupImages(view) {
   const doc = view.document
-  const pictures = [...doc.querySelectorAll('main img:not(.model-fallback)')]
+  const pictures = [...doc.querySelectorAll('main img:not(.model-fallback):not([data-direct] img)')]
   if (!pictures.length) return
   if (!doc.querySelector('[data-viewer-style]')) {
     const sheet = doc.createElement('link')
